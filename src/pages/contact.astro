@@ -1,0 +1,13 @@
+---
+import Site from '../layouts/Site.astro';
+---
+<Site title="お問い合わせ" active="contact"><nav class="breadcrumb-nav" aria-label="パンくず"><a href="/index.html">ホーム</a><span>/</span>お問い合わせ</nav>
+<div class="intro inner-intro"><h1>お問い合わせ</h1></div><div class="row gx-lg-5 gy-4 home-grid"><div class="col-lg-8">
+<div class="section-title"><h2>お問い合わせフォーム</h2></div><div class="contact-body"><p>以下の項目を入力して、「送信」ボタンを押してください。<br/>なお、全て必須項目となっていますので、必ずご記入ください。</p><p>※回答までには時間がかかる場合もありますが、ご了承ください。</p>
+<form id="contact-form" action="https://docs.google.com/forms/d/e/1FAIpQLScM8BzmqrD-gBqV-9FOE2h37y71LmfzIP-K0RK7tRWvcIWJFA/formResponse" method="POST">
+<div class="mb-4"><label class="form-label" for="field-mail">メールアドレス <span class="required-label">必須</span></label><input id="field-mail" type="email" class="form-control" name="entry.1792694626" placeholder="sample@email.com" required/></div>
+<div class="mb-4"><label class="form-label" for="field-pulldown">お問い合わせ内容 <span class="required-label">必須</span></label><select id="field-pulldown" name="entry.128553396" class="form-select" required><option value="BVEデータについて">BVEデータについて</option><option value="その他">その他</option></select></div>
+<div class="mb-4"><label class="form-label" for="field-text">詳細内容 <span class="required-label">必須</span></label><input id="field-text" class="form-control" name="entry.1603754724" required/></div>
+<button class="btn btn-primary" type="submit">送信</button>
+</form>
+</div></div><aside class="col-lg-4 sidebar"><section class="side-section"><h2>関連リンク</h2><a class="side-link" href="/bve.html">BVEデータ</a></section></aside></div></Site>
