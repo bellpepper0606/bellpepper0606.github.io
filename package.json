@@ -1,0 +1,17 @@
+{
+  "name": "bellpepper-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/copy-public.mjs && astro dev",
+    "build": "node scripts/copy-public.mjs && astro build && node scripts/check-build.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.5",
+    "bootstrap": "5.3.8"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
