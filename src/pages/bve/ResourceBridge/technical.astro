@@ -1,0 +1,18 @@
+---
+import ResourceBridge from '../../../layouts/ResourceBridge.astro';
+---
+<ResourceBridge page="technical">
+  <h2>32ビットの BVE で大規模な路線を走るために</h2>
+  <p>路線の建物や線路、車両には、立体の形を表す頂点データや表面に貼る画像が使われます。これらの描画用データが増えると、BVE 本体が新しいデータを置くための仮想アドレス空間が少なくなります。</p>
+  <p>ResourceBridge は、描画を担当するプログラムを別に起動します。64ビット側には独立したアドレス空間があるため、描画用データの一部をそちらで管理できます。</p>
+  <h2>描画命令の流れ</h2>
+  <ol>
+    <li><strong>BVE 5.8（32ビット）</strong> が列車の動きや信号の状態を計算し、Direct3D 9 に描画命令を出します。</li>
+    <li><strong>Bridge クライアント</strong> が描画命令や必要な頂点・画像データを、同じパソコン上の描画用プロセスに渡します。</li>
+    <li><strong>Bridge サーバー（64ビット）</strong> が Direct3D 9 を使って描画します。結果は BVE のウィンドウに表示されます。</li>
+  </ol>
+  <p>描画の分離には NVIDIA の <a href="https://github.com/NVIDIAGameWorks/bridge-remix">RTX Remix Runtime Bridge</a> を改変して使用しています。</p>
+  <h2>メモリ使用量の見方</h2>
+  <p>タスク マネージャーでは、BVE 本体に加えて「RTX Remix Runtime Bridge」が表示されることがあります。両者のメモリ使用量を足した数値は、32ビット側で使えるアドレス空間の残りを示すものではありません。</p>
+  <p>効果を調べるには、同じ路線・車両・描画条件で、BVE 本体の仮想アドレス空間の使用量と、連続して確保できる空き領域を比較します。</p>
+</ResourceBridge>

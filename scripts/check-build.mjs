@@ -16,4 +16,14 @@ for (const [path,strings] of Object.entries({
  assert.ok(!html.includes('noindex'),path+' has preview metadata');
  assert.ok(!html.includes('BveResourceBridge'),path+' includes unreleased project');
 }
+const root = '/bve/ResourceBridge/';
+const pages = ['', 'technical.html', 'security.html', 'changelog.html'];
+assert.ok((await readFile('dist/bve.html','utf8')).includes('href="' + root + '"'));
+for (const page of pages) {
+  const html = await readFile('dist' + root + (page || 'index.html'), 'utf8');
+  for (const link of pages) {
+    assert.ok(html.includes('href="' + root + link + '"'), page + ' missing ' + root + link);
+  }
+}
 console.log('PASS: preserved URLs, text, contact fields, and byte-identical legacy assets');
+

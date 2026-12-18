@@ -1,0 +1,45 @@
+---
+import Site from './Site.astro';
+const pages = {
+  index: ['概要・配布', ''],
+  technical: ['描画の仕組み', 'technical.html'],
+  security: ['導入時の変更と検証結果', 'security.html'],
+  changelog: ['更新履歴', 'changelog.html'],
+};
+interface Props { page: keyof typeof pages }
+const { page } = Astro.props;
+const root = '/bve/ResourceBridge/';
+const name = 'BVE ResourceBridge';
+const title = pages[page][0];
+---
+<Site title={page === 'index' ? name : name + ' / ' + title} active="bve">
+  <nav class="breadcrumb-nav" aria-label="パンくず">
+    <a href="/index.html">ホーム</a><span>/</span><a href="/bve.html">BVEデータ</a><span>/</span>
+    {page === 'index' ? name : <><a href={root}>{name}</a><span>/</span>{title}</>}
+  </nav>
+  <header class="project-heading">
+    <h1>{page === 'index' ? name : title}</h1>
+    <slot name="intro" />
+  </header>
+  <div class="row gx-lg-5 gy-4 home-grid">
+    <article class="col-lg-8 article rb"><slot /></article>
+    <aside class="col-lg-4 sidebar">
+      <nav class="side-section" aria-label={name}>
+        <h2>{name}</h2>
+        {Object.entries(pages).map(([key,[label,path]]) =>
+          <a class="side-link" href={root + path} aria-current={page === key ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <a href="/contact.html">お問い合わせ →</a>
+    </aside>
+  </div>
+</Site>
+<style>
+  .side-link[aria-current] { font-weight: 650; color: var(--ink); }
+  .rb { font-size: 14px; overflow-wrap: anywhere; }
+  .rb :global(h2) { font-size: 18px; border-bottom: 2px solid #416b8d; padding-bottom: 9px; margin: 2rem 0 1rem; }
+  .rb :global(h2:first-child) { margin-top: 0; }
+  .rb :global(h3) { font-size: 16px; margin: 1.25rem 0 .5rem; }
+  .rb :global(li + li) { margin-top: .45rem; }
+  .rb :global(code) { color: #244c71; }
+  .rb :global(th) { white-space: nowrap; padding-right: 1rem; }
+</style>
