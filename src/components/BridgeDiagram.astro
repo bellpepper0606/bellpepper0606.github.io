@@ -1,0 +1,44 @@
+<figure>
+  <figcaption>同じパソコンの中で、処理をどう分けるか</figcaption>
+  <div class="label">通常の BVE 5.8</div>
+  <div class="process">
+    <strong>BVE 本体（32ビット）</strong>
+    <div class="tasks"><span>列車の制御・保安装置</span><span>風景・運転台の描画</span></div>
+  </div>
+  <div class="label">ResourceBridge 使用時</div>
+  <div class="split">
+    <div class="process">
+      <strong>BVE 本体（32ビット）</strong>
+      <span>列車の制御・保安装置</span>
+    </div>
+    <div class="transfer">描画命令と<br class="wide" />データ<i aria-hidden="true"></i></div>
+    <div class="process renderer">
+      <strong>描画用プロセス（64ビット）</strong>
+      <span>風景・運転台の描画</span>
+    </div>
+  </div>
+</figure>
+<style>
+  figure { margin: 0 0 1.5rem; padding: 18px 20px 22px; background: #f3f6f9; }
+  figcaption { font-weight: 650; color: var(--ink); }
+  .label { margin: 16px 0 6px; font-size: 13px; color: #44566b; }
+  .process { text-align:center; background: white; border: 1px solid #acbccb; }
+  strong { display:block; padding: 6px 3px; background:#344d65; color:white; font-size:13px; }
+  .renderer { border-color: #77a9a5; }
+  .renderer strong { background:#206c68; }
+  .tasks, .split { display:grid; grid-template-columns: 1fr 1fr; }
+  .tasks span + span { border-left: 1px solid #dce1e6; }
+  span { display:block; padding: 10px 3px; font-size:13px; }
+  .split { grid-template-columns: 1fr 92px 1fr; align-items: stretch; }
+  .transfer { text-align:center; align-self:center; font-size:12px; line-height:1.4; color:#24537d; }
+  i { display:block; margin:6px 10px 0; position:relative; border-top:2px solid; }
+  i::after { content:""; position:absolute; right:0; top:-5px; width:8px; height:8px; border:solid currentColor; border-width:2px 2px 0 0; transform:rotate(45deg); }
+  @media (max-width: 620px) {
+    figure { padding: 14px; }
+    .tasks, .split { grid-template-columns: 1fr; }
+    .tasks span + span { border:0; padding-top:0; }
+    .wide { display:none; }
+    .transfer { display:flex; align-items:center; justify-content:center; gap:10px; padding:6px; }
+    i { width:24px; margin:0; transform:rotate(90deg); }
+  }
+</style>

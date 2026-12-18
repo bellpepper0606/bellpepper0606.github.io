@@ -1,5 +1,6 @@
 ---
 import ResourceBridge from '../../../layouts/ResourceBridge.astro';
+import BridgeFeedback from '../../../components/BridgeFeedback.astro';
 ---
 <ResourceBridge page="index">
   <p slot="intro" class="description">BVE Trainsim 5.8 用の BveEX 拡張機能</p>
@@ -8,7 +9,8 @@ import ResourceBridge from '../../../layouts/ResourceBridge.astro';
   <p>BVE ResourceBridge は、風景や運転台の描画を64ビットの別プロセスに任せ、BVE 本体のアドレス空間に余裕を持たせるための拡張機能です。車両や保安装置のプラグインは、従来どおり BVE 5.8 側で動作します。</p>
   <a href="technical.html">描画の仕組みを詳しく見る →</a>
   <h2>ダウンロード</h2>
-  <p><strong>初回ベータ版の配布を準備しています。</strong> 現在、ダウンロードできるファイルはありません。</p>
+  <p><strong>初回ベータ版の配布を準備しています。</strong></p>
+  <BridgeFeedback />
   <h2>動作環境</h2>
   <table class="table">
     <tbody>
@@ -20,7 +22,7 @@ import ResourceBridge from '../../../layouts/ResourceBridge.astro';
   <h2>利用上の注意</h2>
   <ul>
     <li>BVE 6 は対象外です。BveEX の一覧に表示されても、描画の分離は行いません。</li>
-    <li>描画結果の読み戻しに一部未解決の問題があります。BveShadow との併用は推奨していません。</li>
+    <li>描画した画像を読み戻して利用する拡張機能では、正しく表示されない場合があります。初回はこうした拡張機能を無効にしてお試しください。</li>
     <li>路線や車両によって効果は異なります。フレームレートの向上や、パソコン全体のメモリ使用量の削減を保証するものではありません。</li>
   </ul>
   <a href="security.html">導入時に変わるものと検証結果 →</a>
