@@ -1,9 +1,10 @@
 ---
+import { version, available } from '../../../resourcebridge';
 import ResourceBridge from '../../../layouts/ResourceBridge.astro';
 ---
 <ResourceBridge page="changelog">
-  <h2>初回ベータ版（配布準備中）</h2>
-  <p>現在公開しているバージョンはありません。以下は初回配布に向けて開発版で修正した内容です。</p>
+  <h2>{version}{!available && '（配布準備中）'}</h2>
+  <p>初回ベータ版に向けて、開発中に次の問題を修正しました。</p>
   <ul>
     <li>一部の描画機能が利用できない環境で、起動直後に描画用プロセスが終了する問題を修正しました。</li>
     <li>起動時に風景が黒くなり、補助表示の位置がずれる問題を修正しました。</li>

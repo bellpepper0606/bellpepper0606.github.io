@@ -1,4 +1,5 @@
 ---
+import { available, version, installerUrl, sha256 } from '../../../resourcebridge';
 import ResourceBridge from '../../../layouts/ResourceBridge.astro';
 import BridgeFeedback from '../../../components/BridgeFeedback.astro';
 ---
@@ -9,7 +10,16 @@ import BridgeFeedback from '../../../components/BridgeFeedback.astro';
   <p>BVE ResourceBridge は、風景や運転台の描画を64ビットの別プロセスに任せ、BVE 本体のアドレス空間に余裕を持たせるための拡張機能です。車両や保安装置のプラグインは、従来どおり BVE 5.8 側で動作します。</p>
   <a href="technical.html">描画の仕組みを詳しく見る →</a>
   <h2>ダウンロード</h2>
-  <p><strong>初回ベータ版の配布を準備しています。</strong></p>
+  {available ? (
+    <div>
+      <p><a class="btn btn-primary" href={installerUrl}>{version} インストーラーをダウンロード</a></p>
+      <details><summary>ダウンロードしたファイルの確認方法</summary>
+        <p>PowerShell で <code>Get-FileHash</code> に続けてスペースを入れ、ダウンロードしたファイルをドラッグして Enter キーを押します。表示された Hash が次の SHA-256 と一致することを確認してください。</p>
+        <code>{sha256}</code>
+      </details>
+    </div>
+  ) : <p><strong>{version} は配布準備中です。</strong></p>}
+  <p><a href="security.html">インストール前の確認事項</a>　<a href="license.html">ライセンス・使用ソフトウェア</a></p>
   <BridgeFeedback />
   <h2>動作環境</h2>
   <table class="table">

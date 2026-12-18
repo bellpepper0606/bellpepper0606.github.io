@@ -1,0 +1,16 @@
+---
+import ResourceBridge from '../../../layouts/ResourceBridge.astro';
+const upstream = 'https://github.com/NVIDIAGameWorks/bridge-remix/blob/7dbbd371cb0bb92276f59536ef5f12b489b73550/';
+---
+<ResourceBridge page="license">
+  <h2>BVE ResourceBridge</h2>
+  <p>開発版で使用しているソフトウェアを紹介します。各リンク先のライセンスは、それぞれのソフトウェアに適用されます。</p>
+  <h2>描画処理に使用するソフトウェア</h2>
+  <p>32ビットと64ビットのプロセス間で描画命令をやり取りするために、NVIDIA の RTX Remix Runtime Bridge を改変して使用しています。</p>
+  <ul>
+    <li><a href={upstream + 'LICENSE-MIT'}>RTX Remix Runtime Bridge の MIT ライセンス原文</a></li>
+    <li><a href={upstream + 'ThirdPartyLicenses.txt'}>配布元の第三者ライセンス一覧</a>（Detours、Tracy、DXVK、Boost）</li>
+  </ul>
+  <h2>別途インストールが必要なソフトウェア</h2>
+  <p><a href="https://bvets.net/jp/download/main5-8.html">BVE Trainsim 5.8</a> と <a href="https://bveex.okaoka-depot.com/">BveEX</a> の利用条件は、各配布元でご確認ください。</p>
+</ResourceBridge>

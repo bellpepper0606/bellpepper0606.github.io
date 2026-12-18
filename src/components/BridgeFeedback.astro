@@ -1,12 +1,16 @@
+---
+import { announcementUrl } from '../resourcebridge';
+---
 <section class="feedback" aria-labelledby="report">
-  <h2 id="report">ベータ版で不具合を見つけたら</h2>
-  <p>「駅の屋根が伸びる」「画面を広げると文字がずれる」など、気になる症状があれば、X で <a href="https://x.com/bellpepper0606">@bellpepper0606</a> 宛てにお知らせください。</p>
-  <p>発生した場面と、その直前に行った操作だけでも助かります。分かれば ResourceBridge のバージョンも添えてください。</p>
+  <h2 id="report">ベータ版の不具合報告にご協力ください</h2>
+  <p>画面の乱れや起動時のエラーに気づいたら、X の{announcementUrl && <a href={announcementUrl}>公開告知ポストへのリプライ</a>}{announcementUrl && 'または'}DM でお知らせください。X をお使いでない方は、お問い合わせフォームもご利用いただけます。</p>
+  <p>どの場面で何をしたときに、どうなったかを教えてください。分かれば ResourceBridge のバージョンも添えてください。</p>
   <div class="d-flex flex-wrap align-items-center gap-3">
-    <a class="btn btn-primary" href="https://twitter.com/intent/tweet?text=%40bellpepper0606%20BVE%20ResourceBridge%20">X で不具合を報告する ↗</a>
+    {announcementUrl && <a class="btn btn-primary" href={announcementUrl}>告知ポストを開く ↗</a>}
+    <a class={announcementUrl ? '' : 'btn btn-primary'} href="https://x.com/bellpepper0606">X で @bellpepper0606 を開く ↗</a>
     <a href="/contact.html">お問い合わせフォーム</a>
   </div>
-  <p class="note">画像やログを投稿する前に、ユーザー名や個人のフォルダー名を伏せてください。</p>
+  <p class="note">画像やログを送る前に、ユーザー名や個人のフォルダー名を伏せてください。</p>
 </section>
 <style>
   .feedback { margin: 1.4rem 0; padding: 16px 18px; border-left: 3px solid #416b8d; background: #f3f6f9; }

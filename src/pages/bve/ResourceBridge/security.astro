@@ -3,6 +3,8 @@ import ResourceBridge from '../../../layouts/ResourceBridge.astro';
 import BridgeFeedback from '../../../components/BridgeFeedback.astro';
 ---
 <ResourceBridge page="security">
+  <h2>インストール前に</h2>
+  <p>BVE 5.8 と BveEX を導入し、普段のシナリオが読み込めることを確認してください。インストール・更新・削除の前には BVE を終了してください。</p>
   <h2>インストールで変わるもの</h2>
   <p>開発版では、BveEX の拡張機能と、描画用のクライアント DLL・サーバー EXE・設定ファイルを配置します。BVE Trainsim 本体の実行ファイルや既存の DLL は置き換えません。</p>
   <p>BVE 5.8 で機能が有効なときは、同じパソコン上で <code>NvRemixBridge.exe</code> が起動します。開発版の設定とログは <code>%LOCALAPPDATA%\BveResourceBridge</code> に保存されます。</p>
@@ -10,7 +12,8 @@ import BridgeFeedback from '../../../components/BridgeFeedback.astro';
   <h3>BVE 5.8 での走行</h3>
   <p>大規模な路線を走行し、ホームの屋根や他列車の形状、トンネルに入るときの運転台の明るさなどを目視で確認しました。すべての路線や車両、拡張機能との組み合わせは確認できていません。</p>
   <h3>描画の比較</h3>
-  <p>文字や半透明の描画など、独立した52ケースで標準の Direct3D 9 と開発版の出力を比較し、全ケースで各画素の RGB 値が一致しました。実際の走行画面全体を比較した結果ではありません。</p>
+  <p>ウィンドウのサイズ変更後の文字や半透明の描画など、独立した52ケースで標準の Direct3D 9 と開発版の出力を比較し、全ケースで各画素の RGB 値が一致しました。実際の走行画面全体を比較した結果ではありません。</p>
+  <p>比較ツールの動作も確認しました。旧版で描画が崩れる6ケースと、試験用に1画素だけ変更した画像の差を検出できました。</p>
   <h3>BVE 6 との共存</h3>
   <p>BveEX を共有する場合、BVE 6 の拡張機能一覧にも表示されます。隔離試験では、描画用 DLL を読み込まず、設定やログが変わらないことを確認しました。BVE 6 本体での走行は未確認です。</p>
   <h3>インストールと削除</h3>
