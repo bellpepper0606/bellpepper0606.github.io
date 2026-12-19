@@ -14,10 +14,11 @@ for (const [path,strings] of Object.entries({
  const html=await readFile('dist/'+path,'utf8');
  for(const value of strings) assert.ok(html.includes(value),path+' missing '+value);
  assert.ok(!html.includes('noindex'),path+' has preview metadata');
- assert.ok(!html.includes('BveResourceBridge'),path+' includes unreleased project');
+ if (path !== 'bve.html') assert.ok(!html.includes('BveResourceBridge'), path+' includes unexpected project settings');
+
 }
 const root = '/bve/ResourceBridge/';
-const pages = ['', 'technical.html', 'security.html', 'changelog.html'];
+const pages = ['', 'technical.html', 'security.html', 'license.html', 'changelog.html'];
 assert.ok((await readFile('dist/bve.html','utf8')).includes('href="' + root + '"'));
 for (const page of pages) {
   const html = await readFile('dist' + root + (page || 'index.html'), 'utf8');

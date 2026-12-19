@@ -1,4 +1,5 @@
 ---
+import { available, version } from '../resourcebridge';
 import Site from '../layouts/Site.astro';
 ---
 <Site title="bveデータ" active="bve"><nav class="breadcrumb-nav" aria-label="パンくず"><a href="/index.html">ホーム</a><span>/</span>BVEデータ</nav>
@@ -9,7 +10,7 @@ import Site from '../layouts/Site.astro';
 <article class="project-row">
   <div class="row-main">
     <h3><a href="/bve/ResourceBridge/">BVE ResourceBridge</a></h3>
-    <p class="description">BVE 5.8 の描画処理を64ビットの別プロセスに分離する BveEX 拡張機能です。現在、配布準備中です。</p>
+    <p class="description">BVE 5.8 の描画処理を64ビットの別プロセスに分離する BveEX 拡張機能です。{available ? version + ' を配布しています。' : '現在、配布準備中です。'}</p>
   </div>
   <div class="row-action"><a class="project-link" href="/bve/ResourceBridge/">詳細 →</a></div>
 </article>
