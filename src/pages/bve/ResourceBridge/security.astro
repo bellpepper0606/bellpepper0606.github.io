@@ -5,6 +5,9 @@ import BridgeFeedback from '../../../components/BridgeFeedback.astro';
 <ResourceBridge page="security">
   <h2>インストール前に</h2>
   <p>BVE 5.8 と BveEX を導入し、普段のシナリオが読み込めることを確認してください。インストール・更新・削除の前には BVE を終了してください。</p>
+  <h3>「Windows によって PC が保護されました」と表示されたら</h3>
+  <p>公開直後など、インストーラーの利用実績が少ないうちは、起動時に Microsoft Defender SmartScreen の警告が表示されることがあります。</p>
+  <p>いったん画面を閉じ、<a href="./">このサイトの配布ページ</a>からダウンロードしたファイルかどうかを確認してください。「ダウンロードしたファイルの確認方法」を開くと、SHA-256 の照合手順が分かります。<strong>値が一致しない場合や、入手元が分からない場合は実行しないでください。</strong></p>
   <h2>インストールで変わるもの</h2>
   <p>開発版では、BveEX の拡張機能と、描画用のクライアント DLL・サーバー EXE・設定ファイルを配置します。BVE Trainsim 本体の実行ファイルや既存の DLL は置き換えません。</p>
   <p>BVE 5.8 で機能が有効なときは、同じパソコン上で <code>NvRemixBridge.exe</code> が起動します。開発版の設定とログは <code>%LOCALAPPDATA%\BveResourceBridge</code> に保存されます。</p>
