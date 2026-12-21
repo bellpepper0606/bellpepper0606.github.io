@@ -1,4 +1,3 @@
-npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 ---
 import { available, version, installerUrl, sha256 } from '../../../resourcebridge';
 import ResourceBridge from '../../../layouts/ResourceBridge.astro';
@@ -28,10 +27,12 @@ import BridgeFeedback from '../../../components/BridgeFeedback.astro';
       <tr><th scope="row">OS</th><td>64ビット版 Windows（Windows 11 で試験）</td></tr>
       <tr><th scope="row">本体</th><td><a href="https://bvets.net/jp/download/main5-8.html">BVE Trainsim 5.8</a>（5.8.7554.391）</td></tr>
       <tr><th scope="row">必要な拡張</th><td><a href="https://bveex.okaoka-depot.com/">BveEX</a> をあらかじめ導入してください。</td></tr>
+      <tr><th scope="row">ログ保存先</th><td>パス全体が240文字以内で、ASCII 文字のみであること。<a href="security.html#log-path">保存先の確認方法</a></td></tr>
     </tbody>
   </table>
   <h2>利用上の注意</h2>
   <ul>
+    <li>ログ保存先のパスに日本語などの ASCII 以外の文字が含まれると、インストールが完了しても描画の分離は有効になりません。</li>
     <li>BVE 6 は対象外です。BveEX の一覧に表示されても、描画の分離は行いません。</li>
     <li>描画した画像を読み戻して利用する拡張機能では、正しく表示されない場合があります。初回はこうした拡張機能を無効にしてお試しください。</li>
     <li>路線や車両によって効果は異なります。フレームレートの向上や、パソコン全体のメモリ使用量の削減を保証するものではありません。</li>
