@@ -13,7 +13,8 @@ import BridgeFeedback from '../../../components/BridgeFeedback.astro';
   {available ? (
     <div>
       <p><a class="btn btn-primary" href={installerUrl}>{version} インストーラーをダウンロード</a></p>
-      <p><a href="https://github.com/bellpepper0606/BveResourceBridge/releases">過去のバージョン・更新履歴</a>　<a href="https://github.com/bellpepper0606/BveResourceBridge">ソースコード</a></p>
+      <p><a href="changelog.html">更新履歴</a>　<a href="https://github.com/bellpepper0606/BveResourceBridge/releases">過去のバージョン</a>　<a href="https://github.com/bellpepper0606/BveResourceBridge">ソースコード</a></p>
+      <p><strong>旧版から更新する場合</strong>　BVE を終了し、設定をバックアップしてください。旧版をインストーラーで導入した場合は、アンインストールせずに同じ Windows ユーザーで新版のインストーラーを実行してください。引き続き使用する場合は、有効化のチェックをオンにします。</p>
       <details><summary>ダウンロードしたファイルの確認方法</summary>
         <p>PowerShell で <code>Get-FileHash</code> に続けてスペースを入れ、ダウンロードしたファイルをドラッグして Enter キーを押します。表示された Hash が次の SHA-256 と一致することを確認してください。</p>
         <code>{sha256}</code>
