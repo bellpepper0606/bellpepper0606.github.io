@@ -13,6 +13,7 @@ import BridgeFeedback from '../../../components/BridgeFeedback.astro';
   {available ? (
     <div>
       <p><a class="btn btn-primary" href={installerUrl}>{version} インストーラーをダウンロード</a></p>
+      <p><a href="https://github.com/bellpepper0606/BveResourceBridge/releases">過去のバージョン・更新履歴</a>　<a href="https://github.com/bellpepper0606/BveResourceBridge">ソースコード</a></p>
       <details><summary>ダウンロードしたファイルの確認方法</summary>
         <p>PowerShell で <code>Get-FileHash</code> に続けてスペースを入れ、ダウンロードしたファイルをドラッグして Enter キーを押します。表示された Hash が次の SHA-256 と一致することを確認してください。</p>
         <code>{sha256}</code>
